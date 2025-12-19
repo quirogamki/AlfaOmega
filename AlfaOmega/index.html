@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALFAOMEGA | Constructora Profesional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-principal: #05474D;
+            --color-secundario: #067a83;
+            --color-acento: #ff6b35;
+            --color-texto-oscuro: #1a1a1a;
+            --color-texto-claro: #ffffff;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--color-texto-oscuro);
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .header .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-svg {
+            width: 50px;
+            height: 50px;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .logo h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8em;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--color-principal), var(--color-secundario));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav ul li a {
+            text-decoration: none;
+            color: var(--color-texto-oscuro);
+            font-weight: 500;
+            font-size: 0.95em;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav ul li a:hover {
+            color: var(--color-principal);
+        }
+
+        .nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-principal);
+            transition: width 0.3s ease;
+        }
+
+        .nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .btn-contacto {
+            background: var(--color-principal);
+            color: var(--color-texto-claro) !important;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-contacto:hover {
+            background: var(--color-secundario);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 77, 122, 0.3);
+        }
+
+        .btn-contacto::after {
+            display: none;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            margin-top: 80px;
+            position: relative;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(135deg, rgba(5, 71, 77, 0.9), rgba(6, 122, 131, 0.85)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%2305474D" width="1200" height="600"/><g fill-opacity="0.1"><polygon fill="%23fff" points="1200 0 800 600 1200 600"/><polygon fill="%23fff" points="0 600 400 0 0 0"/></g><g fill-opacity="0.05"><polygon fill="%23fff" points="600 600 900 200 600 200"/><polygon fill="%23fff" points="300 200 600 600 300 600"/></g></svg>');
+            background-size: cover;
+            background-position: center;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .btn-wsp {
+    display: inline-block;
+    background-color: #25D366;
+    color: #fff;
+    padding: 15px 25px;
+    font-size: 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.btn-wsp:hover {
+    background-color: #1ebe5d;
+}
+
+
+        .hero-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,255,255,.05) 35px, rgba(255,255,255,.05) 70px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5em;
+            font-weight: 800;
+            color: var(--color-texto-claro);
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content h2 .highlight {
+            color: #ffd700;
+            position: relative;
+        }
+
+        .hero-content p {
+            font-size: 1.3em;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 35px;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--color-acento);
+            color: var(--color-texto-claro);
+            padding: 15px 40px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: #ff5722;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.5);
+        }
+
+        /* SECTIONS */
+        .section {
+            padding: 80px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5em;
+            color: var(--color-principal);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            font-size: 1.1em;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* SERVICIOS */
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .servicio-item {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .servicio-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-principal), var(--color-secundario));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .servicio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .servicio-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .servicio-icono {
+            font-size: 4em;
+            margin-bottom: 20px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .servicio-item:hover .servicio-icono {
+            transform: scale(1.1);
+        }
+
+        .servicio-item h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5em;
+            color: var(--color-texto-oscuro);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .servicio-item p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* PROYECTOS */
+        .bg-gris {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .proyectos-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        }
+
+
+        .proyecto-card {
+          border-radius: 15px;
+          overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+.proyecto-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover; /* Mantiene la imagen sin deformarse */
+    display: block;
+}
+        .proyecto-info {
+            padding: 25px;
+        }
+
+        .proyecto-info h4 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--color-principal);
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .proyecto-info p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+      /* VALORES (DISEÑO MEJORADO) */
+.valores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.valor-item {
+    background: white;
+    padding: 40px 35px;
+    border-radius: 12px;
+    /* Sombra suave y profesional */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.03); /* Borde sutil */
+    height: 100%;
+}
+
+/* Borde izquierdo grueso como en la imagen */
+.valor-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 6px;
+    transition: width 0.3s ease;
+}
+
+/* Colores específicos para cada tarjeta */
+.valor-item.compromiso::before { background: #8B4513; } /* Marrón/Rojo */
+.valor-item.seguridad::before { background: #3498db; } /* Azul */
+.valor-item.innovacion::before { background: #f1c40f; } /* Amarillo/Dorado */
+
+/* Iconos SVG contenedores */
+.valor-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+}
+
+.valor-icon-svg {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.3s ease;
+}
+
+/* Hover effects */
+.valor-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+.valor-item:hover .valor-icon-svg {
+    transform: scale(1.15);
+}
+
+.valor-item h4 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--color-principal);
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.valor-item p {
+    color: #555;
+    line-height: 1.7;
+    font-size: 1em;
+    font-weight: 400;
+}
+        /* CONTACTO */
+        .contacto-form {
+            max-width: 700px;
+            margin: 40px auto 0;
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .contacto-form input,
+        .contacto-form textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .contacto-form input:focus,
+        .contacto-form textarea:focus {
+            outline: none;
+            border-color: var(--color-principal);
+            box-shadow: 0 0 0 3px rgba(0, 77, 122, 0.1);
+        }
+
+        .contacto-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .contacto-form button {
+            width: 100%;
+            padding: 15px;
+            background: var(--color-principal);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .contacto-form button:hover {
+            background: var(--color-secundario);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 77, 122, 0.3);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--color-texto-oscuro);
+            color: #999;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer p {
+            margin: 8px 0;
+        }
+        .whatsapp-container {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0;
+}
+
+.btn-wsp {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #25D366;
+    color: #fff;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.btn-wsp:hover {
+    background-color: #1ebe5d;
+}
+
+.wsp-icon {
+    width: 28px;
+    height: 28px;
+}
+
+
+        /* WHATSAPP BUTTON */
+        .whatsapp-float {
+            position: fixed;
+            width: 65px;
+            height: 65px;
+            bottom: 30px;
+            right: 30px;
+            background: #217d42;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 38px;
+            box-shadow: 0 5px 25px rgba(37, 211, 102, 0.5);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .whatsapp-float:hover {
+            background: #229d51;
+            transform: scale(1.15);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header .container {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+
+            .nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero-content h2 {
+                font-size: 2.2em;
+            }
+
+            .hero-content p {
+                font-size: 1.1em;
+            }
+
+            .section-title h3 {
+                font-size: 2em;
+            }
+
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                font-size: 32px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+        /* --- INICIO DEL CÓDIGO NUEVO PARA COBERTURA --- */
+
+.cobertura-wrapper {
+    display: flex;
+    align-items: center; /* Alinea verticalmente al centro */
+    justify-content: space-between;
+    gap: 40px;
+    padding: 20px 0;
+    flex-wrap: wrap; /* Evita que se rompa en pantallas chicas */
+}
+
+.cobertura-texto {
+    flex: 1; /* Toma el espacio disponible */
+    min-width: 300px; /* Evita que el texto se aplaste demasiado */
+}
+
+.cobertura-titulo-principal {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2em;
+    color: var(--color-principal);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.intro {
+    font-size: 1.1em;
+    color: #444;
+    margin-bottom: 25px;
+    border-left: 4px solid var(--color-acento);
+    padding-left: 15px;
+}
+
+.lista-servicios-geo {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Dos columnas para la lista */
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.lista-servicios-geo li {
+    position: relative;
+    padding-left: 25px;
+    font-weight: 500;
+    color: #555;
+}
+
+/* Checkmark personalizado */
+.lista-servicios-geo li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--color-principal);
+    font-weight: bold;
+}
+
+.cobertura-mapa {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 500px; /* Altura fija para contener el mapa */
+}
+
+/* IMPORTANTE: Esto controla el tamaño del mapa SVG */
+.mapa-chile-svg {
+    height: 100%;       /* Se adapta a la altura del contenedor */
+    width: auto;        /* Mantiene la proporción */
+    max-height: 450px;  /* Límite máximo para que no sea gigante */
+    fill: var(--color-principal); /* Color del mapa */
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+}
+
+.mapa-chile-svg:hover {
+    fill: var(--color-secundario);
+    transform: scale(1.02);
+}
+
+/* Ajuste para celulares */
+@media (max-width: 768px) {
+    .cobertura-wrapper {
+        flex-direction: column;
+        text-align: center;
+    }
+    .intro {
+        border-left: none;
+        padding-left: 0;
+    }
+    .lista-servicios-geo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .cobertura-mapa {
+        height: 350px; /* Mapa más pequeño en celular */
+        width: 100%;
+    }
+}
+        /* --- SECCIÓN CONTACTO EMPÁTICO (PREMIUM) --- */
+.contacto-premium {
+    background: linear-gradient(135deg, var(--color-principal) 0%, #032b2e 100%);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Patrón de fondo sutil (opcional, para dar textura) */
+.contacto-premium::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.05) 0%, transparent 25%);
+    pointer-events: none;
+}
+
+.contacto-content-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.contacto-titulo-emocional {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.8em;
+    font-weight: 800;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.contacto-subtitulo-emocional {
+    font-size: 1.25em;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 40px;
+    font-weight: 300;
+}
+
+/* Botón WhatsApp Gigante y Llamativo */
+.btn-wsp-premium {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: #25D366;
+    color: white;
+    padding: 18px 40px;
+    font-size: 1.2em;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.btn-wsp-premium:hover {
+    background-color: #1ebe5d;
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(37, 211, 102, 0.6);
+}
+
+.wsp-icon-large {
+    width: 32px;
+    height: 32px;
+    filter: brightness(0) invert(1); /* Vuelve el icono blanco */
+}
+
+/* Ajuste Celular */
+@media (max-width: 768px) {
+    .contacto-titulo-emocional {
+        font-size: 2em;
+    }
+    .btn-wsp-premium {
+        width: 100%; /* Botón ancho completo en celular */
+        padding: 15px 20px;
+        font-size: 1.1em;
+    }
+}
+/* --- HERO SECTION EMPÁTICO Y MODERNO --- */
+.hero {
+    position: relative;
+    min-height: 90vh; /* Ocupa casi toda la pantalla inicial */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* Imagen de fondo aspiracional (cámbiala por una tuya si prefieres) */
+    background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1470&auto=format&fit=crop') no-repeat center center/cover;
+    color: white;
+    text-align: center;
+    margin-top: 80px; /* Espacio para el header fijo */
+}
+
+/* Capa oscura para que el texto se lea perfecto sobre la foto */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    /* Degradado del color de tu marca a transparente */
+    background: linear-gradient(135deg, rgba(5, 71, 77, 0.95) 0%, rgba(5, 71, 77, 0.7) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2; /* Para que el texto quede encima de la capa oscura */
+    max-width: 900px;
+    padding: 0 20px;
+    animation: fadeInUp 1.2s ease-out;
+}
+
+.hero-content h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3.8em; /* Título gigante e impactante */
+    font-weight: 800;
+    margin-bottom: 20px;
+    line-height: 1.1;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.hero-content h2 .highlight {
+    color: #ffd700; /* Dorado para resaltar palabras clave */
+    font-style: italic;
+}
+
+.hero-content p {
+    font-size: 1.4em;
+    font-weight: 300;
+    margin-bottom: 40px;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+}
+
+/* Botón con efecto "Glow" (Resplandor) */
+.btn-glow {
+    display: inline-block;
+    background: #ff6b35; /* Tu color de acento naranja */
+    color: white;
+    padding: 18px 45px;
+    font-size: 1.2em;
+    font-weight: bold;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(255, 107, 53, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-glow:hover {
+    background: #ff8c61;
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 40px rgba(255, 107, 53, 0.8);
+}
+
+/* Ajuste para celulares */
+@media (max-width: 768px) {
+    .hero-content h2 { font-size: 2.5em; }
+    .hero-content p { font-size: 1.1em; }
+    .btn-glow { padding: 15px 30px; font-size: 1em; width: 100%; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* --- FIN DEL CÓDIGO NUEVO --- */
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="img/logosolo.png" alt="Logo ALFAOMEGA" class="logo-img">
+                <h1>ALFAOMEGA</h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#proyectos">Nuestra Galeria</a></li>
+                    <li><a href="#valores">Nosotros</a></li>
+                    <li><a href="#contacto" class="btn-contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+   <section id="inicio" class="hero">
+    <div class="hero-content">
+        <h2>No es solo una obra,<br>es el escenario de <span class="highlight">tu vida</span></h2>
+        
+        <p>Dejas tus sueños en papel, nosotros los levantamos en concreto. <br>Calidad experta, plazos cumplidos y la tranquilidad que tu familia merece.</p>
+        
+        <a href="#contacto" class="btn-glow">¡Quiero cotizar mi proyecto!</a>
+    </div>
+</section>
+
+    <section id="servicios" class="section">
+    <div class="container">
+        <div class="cobertura-wrapper">
+            <div class="cobertura-texto">
+                <h3 class="cobertura-titulo-principal">Cobertura Nacional:<br>Llevamos la excelencia a todo Chile</h3>
+                
+                <p class="intro">No importa dónde quieras construir tu hogar. Desde el norte grande hasta el extremo sur, ALFAOMEGA moviliza su experiencia y equipo para construir tus ideas.</p>
+                
+                <p style="margin-bottom: 20px; font-weight: 600;">Nuestros servicios especializados incluyen:</p>
+                
+                <ul class="lista-servicios-geo">
+                    <li>Radieres y Fundaciones</li>
+                    <li>Ampliaciones Mayores</li>
+                    <li>Cocinas y Baños</li>
+                    <li>Instalaciones Eléctricas</li>
+                    <li>Estructuras Metálicas</li>
+                    <li>Pozos Profundos</li>
+                    <li>Revestimientos</li>
+                    <li>Pisos y Cerámicas</li>
+                    <li>Mediaguas y Obras Menores</li>
+                </ul>
+                
+                <a href="#contacto" class="btn-primary" style="margin-top: 20px;">Cotizar en mi Región</a>
+            </div>
+            <div class="cobertura-mapa">
+                   <img src="img/mapa.png" alt="Cobertura Nacional ALFAOMEGA" class="img-cobertura-chile">
+                   </div>
+        </div>
+    </div>
+</section>
+
+<section id="proyectos" class="section bg-gris">
+    <div class="container">
+        <div class="section-title">
+            <h3>Proyectos Recientes</h3>
+            <p>Conoce algunos de nuestros trabajos más destacados</p>
+        </div>
+
+        <div class="proyectos-grid">
+
+
+            <div class="proyecto-card">
+                <img src="img/proyecto 1.jpg" alt="">
+            </div>
+
+            <div class="proyecto-card">
+                <img src="img/proyecto 2.jpg" alt="">
+            </div>
+
+            <div class="proyecto-card">
+                <img src="img/proyecto 3.jpg" alt="">
+            </div>
+            <div class="proyecto-card">
+                <img src="img/proyecto 4.jpg" alt="">
+            </div>
+            <div class="proyecto-card">
+                <img src="img/proyecto 5.jpg" alt="">
+            </div>
+            <div class="proyecto-card">
+                <img src="img/proyecto 6.jpg" alt="">
+            </div>
+            <div class="proyecto-card">
+                <img src="img/proyecto 7.jpg" alt="">
+            </div>
+            <div class="proyecto-card">
+                <img src="img/proyecto 8.jpg" alt="">
+            </div>
+                        <div class="proyecto-card">
+                <img src="img/proyecto 9.jpg" alt="">
+            </div>
+            <div class="proyecto-card">
+                <img src="img/proyecto 10.jpg" alt="">
+            </div>
+            <div class="proyecto-card">
+                <img src="img/proyecto 11.jpg" alt="">
+            </div>
+            <div class="proyecto-card">
+                <img src="img/proyecto 12.jpg" alt="">
+            </div>        
+        </div>
+    </div>
+</section>
+
+
+  <section id="valores" class="section">
+    <div class="container">
+        <div class="section-title">
+            <h3>¿Por qué elegir ALFAOMEGA?</h3>
+            <p>Más de 25 años de experiencia, compromiso con la calidad y la entrega a tiempo</p>
+        </div>
+        
+        <div class="valores-grid">
+            <div class="valor-item compromiso">
+                <div class="valor-icon-wrapper">
+                    <svg class="valor-icon-svg" viewBox="0 0 24 24" fill="none" stroke="#8B4513" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                    </svg>
+                </div>
+                <h4>Compromiso</h4>
+                <p>Nos dedicamos a superar las expectativas de nuestros clientes en cada proyecto, garantizando resultados excepcionales.</p>
+            </div>
+
+            <div class="valor-item seguridad">
+                <div class="valor-icon-wrapper">
+                    <svg class="valor-icon-svg" viewBox="0 0 24 24" fill="none" stroke="#3498db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                </div>
+                <h4>Seguridad</h4>
+                <p>Máxima prioridad en la seguridad de nuestro personal y proyectos, cumpliendo con todos los estándares internacionales.</p>
+            </div>
+
+            <div class="valor-item innovacion">
+                <div class="valor-icon-wrapper">
+                    <svg class="valor-icon-svg" viewBox="0 0 24 24" fill="none" stroke="#f1c40f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18h6"></path>
+                        <path d="M10 22h4"></path>
+                        <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 16.5 8 4.5 4.5 0 0 0 12 3.5 4.5 4.5 0 0 0 7.5 8c0 1.54.81 2.9 2.08 3.61.76.76 1.23 1.52 1.41 2.5H15.1z"></path>
+                    </svg>
+                </div>
+                <h4>Innovación</h4>
+                <p>Uso de tecnología y materiales de vanguardia para ofrecer soluciones constructivas eficientes y sostenibles.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="contacto" class="contacto-premium">
+    <div class="container">
+        <div class="contacto-content-wrapper">
+            <h2 class="contacto-titulo-emocional">Tu hogar en las mejores manos</h2>
+            
+            <p class="contacto-subtitulo-emocional">
+                Sabemos que construir o remodelar es una gran decisión. En <strong>ALFAOMEGA</strong> transformamos esa inquietud en tranquilidad, encargándonos de cada detalle técnico para que tú solo disfrutes el resultado final.
+            </p>
+            
+            <div class="whatsapp-container">
+                <a href="https://wa.me/56988887286?text=Hola%20ALFAOMEGA,%20quiero%20poner%20mi%20proyecto%20en%20sus%20manos,%20necesito%20asesoría."
+                   target="_blank"
+                   class="btn-wsp-premium">
+                   <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" class="wsp-icon-large">
+                   Conversar con un Experto Ahora
+                </a>
+            </div>
+            
+            <p style="margin-top: 20px; font-size: 0.9em; opacity: 0.7;">
+                Respuesta rápida · Asesoría personalizada · Cobertura Nacional
+            </p>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
